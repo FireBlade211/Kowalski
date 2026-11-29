@@ -1,0 +1,9 @@
+WM_SYSCOMMAND
+SC_CONTEXTHELP
+IFileOpenDialog
+IFileDialogCustomize
+RegisterClipboardFormat
+IFileSaveDialog
+IFileDialogControlEvents
+IFileDialogEvents
+SHOpenWithDialog

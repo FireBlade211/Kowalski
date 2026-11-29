@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Kowalski/Kowalski.csproj" />
+  <Project Path="plist-cil/plist-cil.csproj" />
+</Solution>
