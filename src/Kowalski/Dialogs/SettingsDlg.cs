@@ -1,11 +1,12 @@
-﻿using System;
+﻿using Kowalski.Properties;
+using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using Kowalski.Properties;
 
 namespace Kowalski.Dialogs
 {
@@ -33,6 +34,34 @@ namespace Kowalski.Dialogs
             }
 
             _updateLock = false;
+
+            SystemEvents.UserPreferenceChanged += SystemEvents_UserPreferenceChanged;
+            UpdateTheme();
+        }
+
+        private void SystemEvents_UserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
+        {
+            if (e.Category == UserPreferenceCategory.Color)
+            {
+                UpdateTheme();
+            }
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            base.OnHandleDestroyed(e);
+            SystemEvents.UserPreferenceChanged -= SystemEvents_UserPreferenceChanged;
+        }
+
+        private void UpdateTheme()
+        {
+            var theme = Application.ColorMode;
+            if (theme == SystemColorMode.System)
+                theme = Application.SystemColorMode;
+
+            var color = theme == SystemColorMode.Dark ? SystemColors.ControlText : SystemColors.Highlight;
+
+            linkLabel1.LinkColor = color;
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)

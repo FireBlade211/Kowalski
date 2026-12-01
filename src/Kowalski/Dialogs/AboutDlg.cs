@@ -39,6 +39,12 @@ namespace Kowalski.Dialogs
             }
         }
 
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            base.OnHandleDestroyed(e);
+            SystemEvents.UserPreferenceChanged -= SystemEvents_UserPreferenceChanged;
+        }
+
         private void UpdateTheme()
         {
             var theme = Application.ColorMode;
