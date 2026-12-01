@@ -36,6 +36,7 @@
             radioButton1 = new RadioButton();
             radioButton2 = new RadioButton();
             headingControl1 = new Kowalski.Controls.HeadingControl();
+            button2 = new Button();
             SuspendLayout();
             // 
             // label1
@@ -71,12 +72,12 @@
             // 
             // linkLabel1
             // 
-            linkLabel1.AutoSize = true;
+            linkLabel1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             linkLabel1.LinkArea = new LinkArea(48, 11);
             linkLabel1.LinkColor = SystemColors.Highlight;
-            linkLabel1.Location = new Point(17, 91);
+            linkLabel1.Location = new Point(17, 120);
             linkLabel1.Name = "linkLabel1";
-            linkLabel1.Size = new Size(321, 21);
+            linkLabel1.Size = new Size(262, 36);
             linkLabel1.TabIndex = 3;
             linkLabel1.TabStop = true;
             linkLabel1.Text = "Restart the app for the changes to take effect. Restart now";
@@ -87,7 +88,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(17, 128);
+            label2.Location = new Point(17, 90);
             label2.Name = "label2";
             label2.Size = new Size(68, 15);
             label2.TabIndex = 4;
@@ -97,7 +98,7 @@
             // 
             radioButton1.AutoSize = true;
             radioButton1.Checked = true;
-            radioButton1.Location = new Point(91, 127);
+            radioButton1.Location = new Point(91, 89);
             radioButton1.Name = "radioButton1";
             radioButton1.Size = new Size(67, 19);
             radioButton1.TabIndex = 5;
@@ -109,7 +110,7 @@
             // radioButton2
             // 
             radioButton2.AutoSize = true;
-            radioButton2.Location = new Point(166, 127);
+            radioButton2.Location = new Point(166, 89);
             radioButton2.Name = "radioButton2";
             radioButton2.Size = new Size(63, 19);
             radioButton2.TabIndex = 6;
@@ -124,12 +125,24 @@
             headingControl1.TabIndex = 7;
             headingControl1.Text = "Settings";
             // 
+            // button2
+            // 
+            button2.DialogResult = DialogResult.Cancel;
+            button2.Location = new Point(189, 182);
+            button2.Name = "button2";
+            button2.Size = new Size(75, 23);
+            button2.TabIndex = 8;
+            button2.Text = "Cancel";
+            button2.UseVisualStyleBackColor = true;
+            // 
             // SettingsDlg
             // 
             AcceptButton = button1;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = button2;
             ClientSize = new Size(357, 217);
+            Controls.Add(button2);
             Controls.Add(headingControl1);
             Controls.Add(radioButton2);
             Controls.Add(radioButton1);
@@ -161,5 +174,6 @@
         private RadioButton radioButton1;
         private RadioButton radioButton2;
         private Controls.HeadingControl headingControl1;
+        private Button button2;
     }
 }
