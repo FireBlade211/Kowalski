@@ -26,6 +26,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace Claunia.PropertyList;
@@ -272,7 +273,7 @@ public class NSDictionary : NSObject, IDictionary<string, NSObject>
         xml.Append(compact ? "<d>" : "<dict>");
         xml.Append(NEWLINE);
 
-        foreach(KeyValuePair<string, NSObject> kvp in dict)
+        foreach(KeyValuePair<string, NSObject> kvp in dict.Where(x => x.Value is not null))
         {
             Indent(xml, level + 1);
             xml.Append(compact ? "<k>" : "<key>");

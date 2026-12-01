@@ -203,7 +203,7 @@ public static class XmlPropertyListParser
                 {
                     IsCompactXML = n.Name == "i"
                 };
-            case "real":
+            case "real" or "r":
                 return new NSNumber(ValuePreprocessor.Preprocess(GetNodeTextContents(n),
                                                                  ValuePreprocessor.Type.FLOATING_POINT),
                                     NSNumber.REAL);
