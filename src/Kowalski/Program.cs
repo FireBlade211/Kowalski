@@ -11,6 +11,7 @@ namespace Kowalski
         [STAThread]
         static void Main()
         {
+            Settings.Default.Upgrade();
             Application.SetColorMode(Settings.Default.Theme switch
             {
                 0 => SystemColorMode.System,
@@ -18,7 +19,7 @@ namespace Kowalski
                 2 => SystemColorMode.Dark,
                 _ => SystemColorMode.Classic
             });
-
+            
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
