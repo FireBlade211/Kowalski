@@ -736,6 +736,7 @@
             // 
             // Form1
             // 
+            AllowDrop = true;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(707, 487);
@@ -748,6 +749,8 @@
             Text = "Kowalski";
             Activated += Form1_Activated;
             FormClosing += Form1_FormClosing;
+            DragDrop += Form1_DragDrop;
+            DragOver += Form1_DragOver;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             toolStrip1.ResumeLayout(false);

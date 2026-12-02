@@ -1,22 +1,23 @@
+using Claunia.PropertyList;
+using FireBlade.UtilityToolkit.Helpers;
 using FireBlade.WinInteropUtils;
 using FireBlade.WinInteropUtils.ComponentObjectModel;
 using FireBlade.WinInteropUtils.Memory;
+using Kowalski.Dialogs;
+using Kowalski.Helpers;
+using Kowalski.Properties;
+using System.ComponentModel;
+using System.Drawing.Printing;
+using System.Globalization;
+using System.Reflection.Metadata;
+using System.Runtime.InteropServices;
+using System.Runtime.Intrinsics.X86;
+using System.Text;
+using System.Text.Json;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.UI.Shell;
 using Windows.Win32.UI.Shell.Common;
-using Claunia.PropertyList;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Drawing.Printing;
-using Kowalski.Dialogs;
-using System.ComponentModel;
-using System.Globalization;
-using Kowalski.Helpers;
-using FireBlade.UtilityToolkit.Helpers;
-using System.Reflection.Metadata;
-using System.Text.Json;
-using Kowalski.Properties;
 
 namespace Kowalski
 {
@@ -152,8 +153,9 @@ namespace Kowalski
                                         {
                                             try
                                             {
-                                                using (ComSmartPointer<IFileDialogCustomize> ptrCustomize = new ComSmartPointer<IFileDialogCustomize>(
-        COM.QueryInterface<IFileOpenDialog, IFileDialogCustomize>(dlg)))
+                                                using (ComSmartPointer<IFileDialogCustomize> ptrCustomize =
+                                                    new ComSmartPointer<IFileDialogCustomize>(
+                                                        COM.QueryInterface<IFileOpenDialog, IFileDialogCustomize>(dlg)))
                                                 {
                                                     var customize = ptrCustomize.Interface;
                                                     PropertyListParser.PropertyListFormat fmt = PropertyListParser.PropertyListFormat.Auto;
@@ -1359,6 +1361,42 @@ namespace Kowalski
         {
             var dlg = new AboutDlg();
             dlg.ShowDialog();
+        }
+
+        private void Form1_DragOver(object sender, DragEventArgs e)
+        {
+            if (e.Data?.GetDataPresent(DataFormats.FileDrop) == true)
+            {
+                e.Effect = DragDropEffects.Copy;
+                e.Message = "Open";
+            }
+        }
+
+        private void Form1_DragDrop(object sender, DragEventArgs e)
+        {
+            var path = ((string[]?)e.Data?.GetData(DataFormats.FileDrop))?.FirstOrDefault();
+            if (path != null)
+            {
+                if (PromptSave())
+                {
+                    unsafe
+                    {
+                        _doc = PropertyListParser.Parse(path);
+
+                        treeView1.BeginUpdate();
+                        LoadTreeView();
+
+                        treeView1.Nodes[0].Expand();
+                        treeView1.EndUpdate();
+
+                        _fileName = path;
+                        _modified = false;
+                        UpdateTitle();
+
+                        treeView1_AfterSelect(treeView1, new TreeViewEventArgs(treeView1.Nodes[0]));
+                    }
+                }
+            }
         }
     }
 }
