@@ -1191,6 +1191,8 @@ namespace Kowalski
                                                         _stepAscii = false;
                                                 }
 
+                                                _xmlIndent = indent;
+
                                                 unsafe
                                                 {
                                                     _fileName = new string(pszName);

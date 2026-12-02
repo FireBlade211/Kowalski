@@ -192,9 +192,9 @@ public static class XmlPropertyListParser
 
                 return array;
             }
-            case "true":
+            case "true" or "t":
                 return new NSNumber(ValuePreprocessor.Preprocess(true, ValuePreprocessor.Type.BOOL));
-            case "false":
+            case "false" or "f":
                 return new NSNumber(ValuePreprocessor.Preprocess(false, ValuePreprocessor.Type.BOOL));
             case "integer" or "i":
                 return new NSNumber(ValuePreprocessor.Preprocess(GetNodeTextContents(n),

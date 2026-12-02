@@ -334,20 +334,20 @@ public class NSNumber : NSObject, IComparable
             }
             case REAL:
             {
-                xml.Append("<real>");
+                xml.Append(compact ? "<r>" : "<real>");
 
                 if(doubleValue == 0)
                     xml.Append("0.0");
                 else
                     xml.Append(ToDouble().ToString("R", CultureInfo.InvariantCulture));
 
-                xml.Append("</real>");
+                xml.Append(compact ? "</r>" : "</real>");
 
                 break;
             }
             case BOOLEAN:
             {
-                xml.Append(ToBool() ? "<true/>" : "<false/>");
+                xml.Append(ToBool() ? (compact ? "<t/>" : "<true/>") : (compact ? "<f/>" : "<false/>"));
 
                 break;
             }
